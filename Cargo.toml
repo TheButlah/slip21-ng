@@ -1,10 +1,9 @@
 [package]
 name = "slip21-ng"
-version = "0.0.0"
+version = "0.0.1"
 
 edition = "2024"
 license = "MIT-0 OR Apache-2.0"
-publish = false
 repository = "https://github.com/TheButlah/slip21-ng"
 rust-version = "1.100.1" # see rust-toolchain.toml
 

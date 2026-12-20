@@ -46,6 +46,7 @@
             git
             nixfmt
             taplo
+            cargo-deny
           ];
           shellHook = "";
         };
