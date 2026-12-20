@@ -27,7 +27,7 @@ use sha2::Sha512;
 
 type HmacSha512 = Hmac<Sha512>;
 
-const MASTER_CONTEXT: &'static [u8] = b"Symmetric key seed";
+const MASTER_CONTEXT: &[u8] = b"Symmetric key seed";
 
 /// A [`Node`]'s 32-byte secret key.
 #[derive(Clone, PartialEq, Eq)]
