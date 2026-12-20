@@ -1,6 +1,6 @@
 [package]
 name = "slip21-ng"
-version = "0.0.4"
+version = "0.0.5"
 
 authors = ["Ryan Butler"]
 description = "SLIP-21 hierarchical derivation of secret keys"

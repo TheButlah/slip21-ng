@@ -358,7 +358,7 @@ dependencies = [
 
 [[package]]
 name = "slip21-ng"
-version = "0.0.4"
+version = "0.0.5"
 dependencies = [
  "bip39",
  "clap",
