@@ -6,17 +6,18 @@
 //! # Example
 //!
 //! ```
-//! let master = slip21_ng::MasterNode::new_from_seed("output of BIP-39 here");
+//! let m = slip21_ng::MasterNode::new_from_seed("output of BIP-39 here");
 //!
-//! // we can generate various keys. Here we generate AES-256 and ed25519 keys for
-//! // both alice and bob, two pseudonyms (subtrees) on the same key hierarchy.
+//! // we can generate nodes (and their corresponding keys) one by one:
+//! let middle = m.child(&["middle"]); // path is `m / "middle"`
+//! let leaf = m.child(["leaf"]); // path is `m / "leaf"`
 //!
-//! let bob = master.child(&["bob"]);
-//! let bob_encryption_key = bob.child(["AES-256"]).key();
-//! let bob_signing_key = bob.child(["ed25519"]).key();
+//! // or we can generate them by giving the whole path:
+//! let leaf = m.child(&["middle", "leaf"]); // path is `m / "middle" / "leaf"`
 //!
-//! let alice_encryption_key = master.child(["alice", "AES-256"]);
-//! let alice_signing_key = bob.child(["alice", "ed25519"]).key();
+//! // once we have a node, we can retrieve its key, returning 32 bytes of secret
+//! // entropy that can be fed as an input to a key algo, such as AES-256 or ML-DSA.
+//! let leaf_key: &[u8; 32] = leaf.key().as_ref();
 //! ```
 
 #![no_std]
