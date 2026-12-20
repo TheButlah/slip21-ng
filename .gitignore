@@ -1,0 +1,9 @@
+# nix stuff
+.direnv/
+.envrc
+
+# ide stuff
+.vscode/
+
+# rust stuff
+/target

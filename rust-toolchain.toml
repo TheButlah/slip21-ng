@@ -1,0 +1,9 @@
+[toolchain]
+channel = "1.100.1" # See workspace Cargo.toml
+components = ["rust-src", "rust-analyzer"]
+profile = "default"
+targets = [
+	"aarch64-unknown-linux-gnu",
+	"wasm32-unknown-unknown",
+	"x86_64-unknown-linux-gnu",
+]
