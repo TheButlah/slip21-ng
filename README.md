@@ -1,14 +1,14 @@
 # SLIP-21: Hierarchical derivation of secret keys
 
-This is a pure-rust implementation of [SLIP-21][SLIP-21]. It allows deriving a
+This is a pure rust no-std implementation of [SLIP-21][SLIP-21]. It allows deriving a
 hierarchy of secret keys from a single master secret, typically produced by
 [BIP-39][BIP-39].
 
-It is typically used in cryptographic accounts or crypto wallets, to allow easy
-key backup/recovery.
+It is typically used in cryptographic accounts or crypto wallets, to allow easy key
+backup/recovery.
 
-This crate targets no-std without alloc, and is entirely written by hand without
-the assistance of AI.
+> [!NOTE]
+> This crate is written entirely by hand, without the assistance of AI.
 
 ## License
 
