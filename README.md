@@ -16,16 +16,17 @@ backup/recovery.
 ```rust
 let m = slip21_ng::MasterNode::new_from_seed("output of BIP-39 here");
 
-// we can generate nodes (and their corresponding keys) one by one:
-let middle = m.child(&["middle"]); // path is `m / "middle"`
-let leaf = m.child(["leaf"]); // path is `m / "leaf"`
+// We can generate nodes (and their corresponding keys) one by one:
+let middle = m.child(&["middle"]); // full path is m / "middle"
+let leaf1 = middle.child(["leaf"]); // full path is m / "middle" / "leaf"
 
-// or we can generate them by giving the whole path:
-let leaf = m.child(&["middle", "leaf"]); // path is `m / "middle" / "leaf"`
+// Or we can generate them by giving the whole path:
+let leaf2 = m.child(&["middle", "leaf"]);
+assert_eq!(leaf1.key(), leaf2.key());
 
-// once we have a node, we can retrieve its key, returning 32 bytes of secret
+// Once we have a node, we can retrieve its key, returning 32 bytes of secret
 // entropy that can be fed as an input to a key algo, such as AES-256 or ML-DSA.
-let leaf_key: &[u8; 32] = leaf.key().as_ref();
+let leaf_key: &[u8; 32] = leaf1.key().as_ref();
 ```
 
 ## License
