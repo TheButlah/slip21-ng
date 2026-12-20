@@ -1,3 +1,6 @@
+#![cfg_attr(docsrs, feature(doc_cfg))]
+#![cfg_attr(docsrs, doc(auto_cfg))]
+
 //! SLIP-0021: Hierarchical derivation of secret keys
 //!
 //! # Cargo features
@@ -57,18 +60,6 @@ impl core::fmt::Debug for SecretKey {
 		f.debug_tuple("SecretKey").finish_non_exhaustive()
 	}
 }
-
-#[cfg(feature = "zeroize")]
-impl Drop for SecretKey {
-	fn drop(&mut self) {
-		use zeroize::Zeroize;
-
-		self.0.zeroize();
-	}
-}
-
-#[cfg(feature = "zeroize")]
-impl zeroize::ZeroizeOnDrop for SecretKey {}
 
 /// The root ("master") node of a SLIP-21 hierarchy.
 #[derive(Clone, Debug)]
@@ -133,7 +124,7 @@ impl AsRef<Node> for MasterNode {
 
 impl From<MasterNode> for Node {
 	fn from(value: MasterNode) -> Self {
-		value.0
+		value.0.copied()
 	}
 }
 
@@ -184,22 +175,33 @@ impl Node {
 	}
 }
 
-#[cfg(feature = "zeroize")]
-impl zeroize::ZeroizeOnDrop for Node {}
-
-#[cfg(feature = "zeroize")]
-impl Drop for Node {
-	fn drop(&mut self) {
-		use zeroize::Zeroize;
-
-		self.0.zeroize();
-	}
-}
-
 impl core::fmt::Debug for Node {
 	fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
 		f.debug_tuple("Node").finish_non_exhaustive()
 	}
+}
+
+#[cfg(feature = "zeroize")]
+mod zeroize {
+	use super::*;
+
+	impl ::zeroize::ZeroizeOnDrop for Node {}
+	impl Drop for Node {
+		fn drop(&mut self) {
+			use ::zeroize::Zeroize;
+			self.0.zeroize();
+		}
+	}
+
+	impl ::zeroize::ZeroizeOnDrop for SecretKey {}
+	impl Drop for SecretKey {
+		fn drop(&mut self) {
+			use ::zeroize::Zeroize;
+			self.0.zeroize();
+		}
+	}
+
+	impl ::zeroize::ZeroizeOnDrop for MasterNode {}
 }
 
 struct Split<'a> {

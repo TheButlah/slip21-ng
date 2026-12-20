@@ -28,10 +28,12 @@ jobs:
 
       - name: Clippy lints
         run: cargo clippy --all --all-features --all-targets --no-deps -- -D warnings
-
-      - name: Cargo Doc
+      
+      - name: Cargo Doc (stable)
         run: RUSTDOCFLAGS="-D warnings" cargo doc --all --all-features --no-deps --document-private-items
 
+      - name: Cargo Doc (nightly)
+        run: RUSTC_BOOTSTRAP=1 RUSTDOCFLAGS="-D warnings --cfg docsrs" cargo doc  -Zunstable-options -Zrustdoc-scrape-examples --all --all-features --no-deps --document-private-items
   test:
     name: Run Tests
     strategy:

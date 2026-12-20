@@ -21,3 +21,12 @@ aes-gcm = "0.11.1"
 clap = { version = "4.6.10", features = ["derive"] }
 bip39 = { version = "3.0.0", features = ["rand"] }
 hex = "0.4.3"
+
+[[example]]
+name = "bip39"
+doc-scrape-examples = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
