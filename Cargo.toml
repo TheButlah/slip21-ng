@@ -9,12 +9,15 @@ repository = "https://github.com/TheButlah/slip21-ng"
 rust-version = "1.100.1" # see rust-toolchain.toml
 
 [features]
-default = ["zeroize"]
 
 [dependencies]
-hmac = "0.13.0"
-sha2 = "0.11.3"
-zeroize = { version = "1.9.2", optional = true }
+hmac = { version = "0.13.0", default-features = false }
+sha2 = { version = "0.11.3", default-features = false }
+zeroize = { version = "1.9.2", default-features = false, optional = true }
 
 [dev-dependencies]
 hex-literal = "1.1.0"
+aes-gcm = "0.11.1"
+clap = { version = "4.6.10", features = ["derive"] }
+bip39 = { version = "3.0.0", features = ["rand"] }
+hex = "0.4.3"
