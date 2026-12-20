@@ -1,0 +1,65 @@
+name: Rust CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CI_IS_DEFAULT_BRANCH: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+
+jobs:
+  fmt:
+    name: Check Formatting
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Check formatting
+        run: cargo fmt --check --all
+
+  lint:
+    name: Lints
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Cache cargo dependencies
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Clippy lints
+        run: cargo clippy --all --all-features --all-targets --no-deps -- -D warnings
+
+      - name: Cargo Doc
+        run: RUSTDOCFLAGS="-D warnings" cargo doc --all --all-features --no-deps --document-private-items
+
+  test:
+    name: Run Tests
+    strategy:
+      matrix:
+        runs-on: ["ubuntu-26.04", "windows-2025", "macos-26"]
+    runs-on: ${{ matrix.runs-on }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Cache cargo dependencies
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Test
+        run: cargo test --all --all-features --all-targets
+
+  deny:
+    name: Licensing and Advisories
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - uses: EmbarkStudios/cargo-deny-action@v2.1.5
+      name: Check licenses
+      with:
+        command: check licenses
+    - uses: EmbarkStudios/cargo-deny-action@v2.1.5
+      name: Check sources
+      with:
+        command: check sources
+    - uses: EmbarkStudios/cargo-deny-action@v2.1.5
+      name: Check advisories
+      with:
+        command: check advisories
