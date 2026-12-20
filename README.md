@@ -1,8 +1,9 @@
 # SLIP-21: Hierarchical derivation of secret keys
 
-This is a pure rust no-std implementation of [SLIP-21][SLIP-21]. It allows deriving a
-hierarchy of secret keys from a single master secret, typically produced by
-[BIP-39][BIP-39].
+A pure rust, `no_std` + `forbid(unsafe_code)` implementation of [SLIP-0021][SLIP-21].
+
+It allows deriving a hierarchy of secret keys from a single master secret,
+typically produced by a [BIP-39][BIP-39] recovery phrase.
 
 It is typically used in cryptographic accounts or crypto wallets, to allow easy key
 backup/recovery.
