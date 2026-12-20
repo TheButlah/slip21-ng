@@ -1,11 +1,14 @@
 [package]
 name = "slip21-ng"
-version = "0.0.3"
+version = "0.0.4"
 
+authors = ["Ryan Butler"]
 description = "SLIP-21 hierarchical derivation of secret keys"
-edition = "2024"
+keywords = [ "crypto", "key-derivation", "slip" ]
 license = "MIT-0 OR Apache-2.0"
 repository = "https://github.com/TheButlah/slip21-ng"
+
+edition = "2024"
 rust-version = "1.100.1" # see rust-toolchain.toml
 
 [features]

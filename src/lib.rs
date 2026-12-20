@@ -1,13 +1,15 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![cfg_attr(docsrs, doc(auto_cfg))]
+#![no_std]
+#![forbid(unsafe_code)]
 
-//! SLIP-0021: Hierarchical derivation of secret keys
+//! A pure rust, `no_std` + `forbid(unsafe_code)` implementation of [SLIP-0021][SLIP-21]:
+//! Hierarchical derivation of secret keys.
 //!
 //! # Cargo features
 //! - `zeroize`: zeroize on drop.
 //!
 //! # Example
-//!
 //! ```
 //! let m = slip21_ng::MasterNode::new_from_seed("output of BIP-39 here");
 //!
@@ -22,9 +24,8 @@
 //! // entropy that can be fed as an input to a key algo, such as AES-256 or ML-DSA.
 //! let leaf_key: &[u8; 32] = leaf.key().as_ref();
 //! ```
-
-#![no_std]
-#![forbid(unsafe_code)]
+//!
+//! [SLIP-21]: https://github.com/satoshilabs/slips/blob/master/slip-0021.md
 
 use hmac::{Hmac, KeyInit as _, Mac as _};
 use sha2::Sha512;
